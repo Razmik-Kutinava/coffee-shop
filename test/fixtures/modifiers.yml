@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  modifier_group: one
+  name: MyString
+  price_change: 9.99
+  position: 1
+
+two:
+  modifier_group: two
+  name: MyString
+  price_change: 9.99
+  position: 1

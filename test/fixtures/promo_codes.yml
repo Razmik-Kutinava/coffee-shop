@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  code: MyString
+  discount_type: MyString
+  discount_value: 9.99
+  usage_limit: 1
+  usage_count: 1
+  active: false
+  expires_at: 2026-04-03 18:34:49
+
+two:
+  code: MyString
+  discount_type: MyString
+  discount_value: 9.99
+  usage_limit: 1
+  usage_count: 1
+  active: false
+  expires_at: 2026-04-03 18:34:49

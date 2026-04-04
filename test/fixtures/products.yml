@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  category: one
+  name: MyString
+  description: MyText
+  price: 9.99
+  image_url: MyString
+  stock: 1
+  active: false
+  nutrition_info: 
+  allergens: MyText
+  ingredients: MyText
+  volume_ml: 1
+
+two:
+  category: two
+  name: MyString
+  description: MyText
+  price: 9.99
+  image_url: MyString
+  stock: 1
+  active: false
+  nutrition_info: 
+  allergens: MyText
+  ingredients: MyText
+  volume_ml: 1

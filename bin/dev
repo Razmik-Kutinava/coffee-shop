@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Не смешивать mise + rbenv + asdf: иначе Ruby от одного, Bundler от другого
+# (в логах: ruby 3.4.8 из mise, bundler из ~/.rbenv/versions/3.3.0 → «can't find bundler», «Could not find rails»).
+#
+# Foreman без .bashrc — дочерние процессы наследуют PATH от этого скрипта.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+export BUNDLE_GEMFILE="$ROOT/Gemfile"
+
+# Убрать «хвосты» от другого менеджера, оставшегося из интерактивной сессии
+unset GEM_HOME GEM_PATH RUBYLIB
+
+activate_one_manager() {
+  local mise_exe=""
+  if [[ -x "${HOME}/.local/bin/mise" ]]; then
+    mise_exe="${HOME}/.local/bin/mise"
+  elif command -v mise >/dev/null 2>&1; then
+    mise_exe="$(command -v mise)"
+  fi
+
+  if [[ -n "$mise_exe" ]]; then
+    eval "$("$mise_exe" activate bash)"
+    return 0
+  fi
+
+  if [[ -d "${HOME}/.rbenv" ]] && command -v rbenv >/dev/null 2>&1; then
+    export PATH="${HOME}/.rbenv/shims:${HOME}/.rbenv/bin:${PATH}"
+    eval "$(rbenv init - bash)"
+    return 0
+  fi
+
+  if [[ -f "${HOME}/.asdf/asdf.sh" ]]; then
+    # shellcheck source=/dev/null
+    source "${HOME}/.asdf/asdf.sh"
+    return 0
+  fi
+
+  return 0
+}
+
+activate_one_manager
+
+RUBY_BIN="$(command -v ruby || true)"
+if [[ -z "$RUBY_BIN" ]]; then
+  echo "bin/dev: не найден ruby в PATH. Включите mise, rbenv или asdf." >&2
+  exit 1
+fi
+
+# Один интерпретатор и для bundle, и для foreman → дети видят тот же PATH
+exec "$RUBY_BIN" -S bundle exec foreman start -f Procfile.dev "$@"

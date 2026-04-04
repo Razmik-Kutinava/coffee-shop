@@ -1,0 +1,10 @@
+# Bar Shop — правила для AI
+
+- Основное ТЗ и каталог: `docs/prompt.md`
+- Процесс и фазы: `docs/delelopment.md` (имя файла с опечаткой — исторически)
+- Схема БД: `docs/Database.MD`
+- API: `docs/Api.md`, фронт: `docs/Frontend.md`, Avo: `docs/Admin.md`
+
+Роли: BACKEND (`app/models`, `app/controllers/api`), FRONTEND (`app/frontend`), ADMIN (`app/avo`), интеграции — по докам в `docs/`.
+
+Стек: Rails 8, Vite, Svelte 5, PostgreSQL, Avo (путь `/admin`).
