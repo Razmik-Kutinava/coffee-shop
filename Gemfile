@@ -63,7 +63,7 @@ group :test do
 end
 
 gem "vite_rails", "~> 3.10"
-gem "avo", "~> 3.30"
+gem "avo", "~> 3.31"
 
 gem "foreman", "~> 0.90.0", group: :development
 
